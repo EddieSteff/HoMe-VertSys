@@ -1,0 +1,98 @@
+syntax = "proto3";
+option java_package = "de.home.vs.grpc.stubs";
+option  java_outer_classname = "ShopProt";
+
+service ArticleListService{
+  rpc getAllArticles(Empty) returns (showAllArticles);
+  rpc getArticle(Id) returns (showArticleFull);
+  rpc addNewArticle(addArticle) returns (showArticleFull);
+}
+
+
+
+message Id{
+  int32 id =1;
+}
+
+message Empty{
+
+}
+
+
+message showAllArticles{
+  repeated showShortArticle items = 1;
+}
+
+message showShortArticle{
+   int32 id = 1;
+   string name = 2;
+}
+
+message getArticleById{
+  int32 id=1;
+}
+
+message showArticleFull{
+  int32 id= 1;
+  string name =2;
+  string description = 3;
+  int32 price = 4;
+}
+
+message addArticle{
+  string name =1;
+  string description =2;
+  int32 price =3;
+}
+
+message addResponse{
+  int32 id =2;
+}
+
+
+
+service OrderService{
+ rpc getOrders(Empty) returns(showAllShortOrders);
+ rpc getSingleOrder(Id) returns(showOrderResponse);
+ rpc addOrder(addNewOrder) returns(addNewOrderResponse);
+}
+
+message showShortOrder{
+  int32 id=1;
+}
+
+message showAllShortOrders{
+  repeated showShortOrder allOrders = 1;
+}
+
+message showOrder{
+  int32 id = 1;
+}
+
+message showOrderedArticle{
+  string name =1;
+  int32 val =2;
+  int32 id =3;
+}
+
+message showOrderResponse{
+  int32 id=1;
+  repeated showOrderedArticle articles =2;
+}
+
+message newOrder{
+  int32 id =1;
+  int32 val =2;
+}
+
+message addNewOrder{
+  repeated newOrder addOrder = 1;
+}
+
+message addNewOrderResponse{
+  int32 id=2;
+}
+
+
+
+

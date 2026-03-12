@@ -1,0 +1,33 @@
+/* for proto file message syntax details see: https://developers.google.com/protocol-buffers/docs/proto3 */
+/* and for proto file gRPC service synctax see: https://grpc.io/docs/what-is-grpc/introduction */
+
+/* generate message class code: using protoc compiler (for message types) with protoc-gen-grpc-java plugin (for gRPC Stub code generation) */
+/* command:
+  .\bin\protoc.exe --plugin=protoc-gen-grpc-java=./bin/protoc-gen-grpc-java.exe -I=. --proto_path=./include/google/protobuf --java_out=. --grpc-java_out=. ./sample.proto
+*/
+
+syntax = "proto3";
+option java_package = "de.home.vs.grpc.stubs";  /* change package name according to your project settings */
+
+/* gRPC service definitions */
+service SampleService{
+	rpc sayHello(HelloRequest) returns (HelloResponse);
+}
+
+/* message type definitions */
+
+/* message type for a request message that passes a string*/
+message HelloRequest{
+	string helloId = 1;
+}
+
+/* message type for a response message that contains two strings*/
+message HelloResponse{
+	string helloFirstName= 1;
+	string helloFamilyName = 2;
+}
+
+/* message type for an empty message (i.e. no arguments) */
+message Empty{
+	
+}
